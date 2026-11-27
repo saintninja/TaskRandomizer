@@ -135,15 +135,27 @@ function App() {
     isDropTarget,
   } = useDragAndDrop(groups, handleSwap);
 
+  const getGroupName = (index: number): string => {
+  const letters = Array.from({ length: 32 }, (_, i) => String.fromCharCode("А".charCodeAt(0) + i));
+  let result = "";
+  let n = index;
+  do {
+    const remainder = n % letters.length;
+    result = letters[remainder] + result;
+    n = Math.floor(n / letters.length) - 1;
+  } while (n >= 0);
+  
+  return result;
+}
+
   const handleFormGroups = (): void => {
     if (parsedStudents.length === 0) return;
 
     const shuffled = shuffleArray(parsedStudents);
     const chunked = chunkArray(shuffled, groupSize);
-
     const newGroups: Group[] = chunked.map((students, index) => ({
       id: `group-${index}`,
-      title: `Группа ${index + 1}`,
+      title: `Группа ${getGroupName(index)}`,
       students,
       variant: null,
       tasks: [],
